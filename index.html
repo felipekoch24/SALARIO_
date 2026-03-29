@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RADAR ELITE</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #FFFFFF; text-align: center; margin: 0; padding: 20px; color: #444; }
+        h1 { color: #004488; font-size: 22px; margin-bottom: 20px; }
+        
+        .card { border: 2px solid #ddd; border-radius: 10px; margin: 15px auto; padding: 15px; width: 90%; max-width: 350px; }
+        .card-titulo { font-weight: bold; font-size: 14px; margin-bottom: 10px; }
+        .card-dias { font-size: 32px; font-weight: bold; color: #000; }
+        
+        .pagto { color: #008800; border-color: #008800; }
+        .vale { color: #0066CC; border-color: #0066CC; }
+        
+        #frase-motivacao { font-style: italic; font-weight: bold; font-size: 16px; margin: 20px; height: 60px; display: flex; align-items: center; justify-content: center; }
+        
+        button { width: 90%; max-width: 350px; padding: 15px; margin: 10px 0; border: none; border-radius: 5px; font-weight: bold; font-size: 16px; cursor: pointer; }
+        .btn-gastar { background-color: #CC0000; color: white; }
+        .btn-update { background-color: #EEEEEE; color: #666; font-size: 14px; }
+        
+        footer { margin-top: 40px; color: #999; font-size: 12px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>CONTAGEM REGRESSIVA</h1>
+
+    <div class="card pagto">
+        <div class="card-titulo">5º DIA ÚTIL (SALÁRIO)</div>
+        <div id="dias-pagto" class="card-dias">-- DIAS</div>
+    </div>
+
+    <div class="card vale">
+        <div class="card-titulo">DIA 20 (VALE)</div>
+        <div id="dias-vale" class="card-dias">-- DIAS</div>
+    </div>
+
+    <div id="frase-motivacao">...</div>
+
+    <button class="btn-gastar" onclick="alertaGasto()">VOU GASTAR (EMERGÊNCIA)</button>
+    <button class="btn-update" onclick="atualizar()">NOVA FRASE / ATUALIZAR</button>
+
+    <footer>SERVIÇOS FELIPE AO SEU DISPOR</footer>
+
+    <script>
+        const frasesMotivacao = [
+            "PACIÊNCIA, GUERREIRO.\nA LUTA É CONSTANTE,\nMAS A VITÓRIA CHEGA.",
+            "O SEU LEGADO VALE MAIS\nQUE UM DESEJO DE 5 MINUTOS.",
+            "QUEM NÃO DOMINA O PRÓPRIO BOLSO,\nSERÁ ESCRAVO DE QUEM DOMINA.",
+            "CADA 'NÃO' PARA O CONSUMISMO\nÉ UM 'SIM' PARA A SUA CASA.",
+            "VOCÊ É A ROCHA DA FAMÍLIA.\nMANTENHA A GUARDA ALTA.",
+            "A LIBERDADE CUSTA CARO,\nMAS A HUMILHAÇÃO É PIOR."
+        ];
+
+        const frasesAlerta = [
+            "PENSE BEM, GUERREIRO!\nISSO TE APROXIMA DOS 20K?",
+            "O QUE A RAYSSA ACHARIA?\nVALE MESMO O GASTO?",
+            "SEM DINHEIRO = HUMILHAÇÃO.\nQUER SER REFÉM OU LIVRE?",
+            "ISSO É UMA EMERGÊNCIA\nOU SÓ UM DESEJO BOBO?",
+            "VOCÊ PROMETEU SEGURAR OS CUPONS.\nCUMPRA SUA PALAVRA!",
+            "O SISTEMA QUER SEU DINHEIRO.\nNÃO DEIXE ELE VENCER.",
+            "QUER MORAR DE ALUGUEL DE NOVO?\nNÃO? ENTÃO NÃO GASTA!",
+            "FOCO NO LEGADO, FELIPE.\nDINHEIRO É PODER E DEFESA.",
+            "PROTAGONISTA NÃO CHORA,\nPROTAGONISTA FAZ O CAIXA.",
+            "SAIA DA EXPOSIÇÃO.\nPROTEJA O SEU PATRIMÔNIO."
+        ];
+
+        function eDiaUtil(data) {
+            const diaSemana = data.getDay();
+            if (diaSemana === 0 || diaSemana === 6) return false;
+            const feriados = ["1-1", "21-4", "1-5", "7-9", "12-10", "2-11", "15-11", "20-11", "25-12"];
+            return !feriados.includes(`${data.getDate()}-${data.getMonth() + 1}`);
+        }
+
+        function getQuintoDiaUtil() {
+            let hoje = new Date();
+            let data = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+            let contagem = 0;
+            while (contagem < 5) {
+                if (eDiaUtil(data)) contagem++;
+                if (contagem < 5) data.setDate(data.getDate() + 1);
+            }
+            if (data <= hoje) {
+                data = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 1);
+                contagem = 0;
+                while (contagem < 5) {
+                    if (eDiaUtil(data)) contagem++;
+                    if (contagem < 5) data.setDate(data.getDate() + 1);
+                }
+            }
+            return data;
+        }
+
+        function atualizar() {
+            const hoje = new Date();
+            hoje.setHours(0,0,0,0);
+            
+            // Calculo Pagamento
+            const alvoPagto = getQuintoDiaUtil();
+            const diasP = Math.ceil((alvoPagto - hoje) / (1000 * 60 * 60 * 24));
+            document.getElementById('dias-pagto').innerText = diasP + " DIAS";
+
+            // Calculo Vale
+            let alvoVale = new Date(hoje.getFullYear(), hoje.getMonth(), 20);
+            if (alvoVale <= hoje) alvoVale = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 20);
+            const diasV = Math.ceil((alvoVale - hoje) / (1000 * 60 * 60 * 24));
+            document.getElementById('dias-vale').innerText = diasV + " DIAS";
+
+            // Frase Aleatória
+            document.getElementById('frase-motivacao').innerText = frasesMotivacao[Math.floor(Math.random() * frasesMotivacao.length)];
+        }
+
+        function alertaGasto() {
+            const msg = frasesAlerta[Math.floor(Math.random() * frasesAlerta.length)];
+            alert("MODO BLINDADO:\n\n" + msg);
+        }
+
+        atualizar();
+    </script>
+</body>
+</html>
