@@ -3,69 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RADAR ELITE</title>
+    <title>RADAR ELITE - FELIPE</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #FFFFFF; text-align: center; margin: 0; padding: 20px; color: #444; }
-        h1 { color: #004488; font-size: 22px; margin-bottom: 20px; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #0a0a0a; text-align: center; margin: 0; padding: 20px; color: #fff; }
+        h1 { color: #00E676; font-size: 22px; margin-bottom: 5px; font-weight: 900; }
+        .sub { color: #555; font-size: 10px; font-weight: bold; margin-bottom: 20px; text-transform: uppercase; }
         
-        .card { border: 2px solid #ddd; border-radius: 10px; margin: 15px auto; padding: 15px; width: 90%; max-width: 350px; }
-        .card-titulo { font-weight: bold; font-size: 14px; margin-bottom: 10px; }
-        .card-dias { font-size: 32px; font-weight: bold; color: #000; }
+        .card { border-radius: 15px; margin: 15px auto; padding: 20px; width: 90%; max-width: 350px; background: #111; border: 1px solid #222; transition: 0.5s; }
+        .card-titulo { font-weight: bold; font-size: 11px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; color: #888; }
+        .card-dias { font-size: 38px; font-weight: 900; color: #fff; line-height: 1; }
         
-        .pagto { color: #008800; border-color: #008800; }
-        .vale { color: #0066CC; border-color: #0066CC; }
+        .pagto { border-left: 6px solid #00E676; }
+        .vale { border-left: 6px solid #0066CC; }
+        .dia-vitoria { border: 2px solid #FFD600; background: #1a1a00; box-shadow: 0 0 15px rgba(255, 214, 0, 0.2); }
         
-        #frase-motivacao { font-style: italic; font-weight: bold; font-size: 16px; margin: 20px; height: 60px; display: flex; align-items: center; justify-content: center; }
+        #frase-motivacao { 
+            font-weight: 800; font-size: 14px; margin: 20px auto; min-height: 120px; 
+            display: flex; align-items: center; justify-content: center; 
+            padding: 20px; background: #161616; border-radius: 12px;
+            border: 1px dashed #333; color: #00E676; text-transform: uppercase;
+        }
         
-        button { width: 90%; max-width: 350px; padding: 15px; margin: 10px 0; border: none; border-radius: 5px; font-weight: bold; font-size: 16px; cursor: pointer; }
+        button { width: 90%; max-width: 350px; padding: 18px; margin: 10px 0; border: none; border-radius: 10px; font-weight: 900; font-size: 14px; cursor: pointer; text-transform: uppercase; }
         .btn-gastar { background-color: #CC0000; color: white; }
-        .btn-update { background-color: #EEEEEE; color: #666; font-size: 14px; }
+        .btn-update { background-color: #222; color: #666; font-size: 11px; }
         
-        footer { margin-top: 40px; color: #999; font-size: 12px; font-weight: bold; }
+        footer { margin-top: 40px; color: #444; font-size: 10px; font-weight: bold; text-transform: uppercase; }
     </style>
 </head>
 <body>
 
     <h1>CONTAGEM REGRESSIVA</h1>
+    <div class="sub">MODO PROTAGONISTA • ELITE</div>
 
-    <div class="card pagto">
-        <div class="card-titulo">5º DIA ÚTIL (SALÁRIO)</div>
-        <div id="dias-pagto" class="card-dias">-- DIAS</div>
+    <div id="c-pagto" class="card pagto">
+        <div class="card-titulo">SALÁRIO (5º DIA ÚTIL)</div>
+        <div id="dias-pagto" class="card-dias">--</div>
     </div>
 
-    <div class="card vale">
-        <div class="card-titulo">DIA 20 (VALE)</div>
-        <div id="dias-vale" class="card-dias">-- DIAS</div>
+    <div id="c-vale" class="card vale">
+        <div class="card-titulo">VALE (DIA 20)</div>
+        <div id="dias-vale" class="card-dias">--</div>
     </div>
 
-    <div id="frase-motivacao">...</div>
+    <div id="frase-motivacao">CARREGANDO...</div>
 
     <button class="btn-gastar" onclick="alertaGasto()">VOU GASTAR (EMERGÊNCIA)</button>
     <button class="btn-update" onclick="atualizar()">NOVA FRASE / ATUALIZAR</button>
 
-    <footer>SERVIÇOS FELIPE AO SEU DISPOR</footer>
+    <footer>SERVIÇOS FELIPE • FOCO NO LEGADO</footer>
 
     <script>
-        const frasesMotivacao = [
-            "PACIÊNCIA, GUERREIRO.\nA LUTA É CONSTANTE,\nMAS A VITÓRIA CHEGA.",
-            "O SEU LEGADO VALE MAIS\nQUE UM DESEJO DE 5 MINUTOS.",
-            "QUEM NÃO DOMINA O PRÓPRIO BOLSO,\nSERÁ ESCRAVO DE QUEM DOMINA.",
-            "CADA 'NÃO' PARA O CONSUMISMO\nÉ UM 'SIM' PARA A SUA CASA.",
-            "VOCÊ É A ROCHA DA FAMÍLIA.\nMANTENHA A GUARDA ALTA.",
-            "A LIBERDADE CUSTA CARO,\nMAS A HUMILHAÇÃO É PIOR."
+        const frasesNormal = [
+            "O SUCESSO É A SOMA DE PEQUENOS ESFORÇOS REPETIDOS DIA APÓS DIA.",
+            "NÃO PARE QUANDO ESTIVER CANSADO, PARE QUANDO TIVER CONCLUÍDO.",
+            "CADA DEGRAU QUE VOCÊ SOBE EM SILÊNCIO TE DEIXA MAIS PERTO DO TOPO.",
+            "QUEM DESISTE NUNCA VENCE E QUEM VENCE NUNCA DESISTE.",
+            "A DISCIPLINA É A PONTE ENTRE METAS E REALIZAÇÕES.",
+            "VOCÊ É O ÚNICO RESPONSÁVEL POR CONSTRUIR A VIDA DOS SEUS SONHOS."
         ];
 
-        const frasesAlerta = [
-            "PENSE BEM, GUERREIRO!\nISSO TE APROXIMA DOS 20K?",
-            "O QUE A RAYSSA ACHARIA?\nVALE MESMO O GASTO?",
-            "SEM DINHEIRO = HUMILHAÇÃO.\nQUER SER REFÉM OU LIVRE?",
-            "ISSO É UMA EMERGÊNCIA\nOU SÓ UM DESEJO BOBO?",
-            "VOCÊ PROMETEU SEGURAR OS CUPONS.\nCUMPRA SUA PALAVRA!",
-            "O SISTEMA QUER SEU DINHEIRO.\nNÃO DEIXE ELE VENCER.",
-            "QUER MORAR DE ALUGUEL DE NOVO?\nNÃO? ENTÃO NÃO GASTA!",
-            "FOCO NO LEGADO, FELIPE.\nDINHEIRO É PODER E DEFESA.",
-            "PROTAGONISTA NÃO CHORA,\nPROTAGONISTA FAZ O CAIXA.",
-            "SAIA DA EXPOSIÇÃO.\nPROTEJA O SEU PATRIMÔNIO."
+        const frasesConquista = [
+            "VOCÊ VENCEU MAIS UM MÊS! O FELIPE E A RAYSSA ESTÃO CADA VEZ MAIS PERTO DO SONHO!",
+            "MISSÃO CUMPRIDA! MAIS UM PASSO RUMO AOS 20K COM A RAYSSA AO SEU LADO!",
+            "PARABÉNS, GUERREIRO! ESSA VITÓRIA É O ALICERCE DA NOSSA FUTURA CASA!",
+            "VOCÊ FOI GIGANTE! A RAYSSA TEM ORGULHO DA SUA DISCIPLINA E DO NOSSO LEGADO!",
+            "MAIS UM TIJOLO COLOCADO! VOCÊ E A RAYSSA SÃO UM TIME IMBATÍVEL RUMO AOS 20K!",
+            "VITÓRIA TOTAL! A NOSSA LIBERDADE AO LADO DA RAYSSA NÃO TEM PREÇO!",
+            "PARABÉNS PELA CONSISTÊNCIA! CADA MÊS VENCIDO É UM DIA A MENOS NO ALUGUEL!",
+            "VOCÊ É ELITE! O NOSSO FUTURO COM A RAYSSA AGRADECE O SEU FOCO HOJE!",
+            "ORGULHO DEFINE! VOCÊ MANTEVE A GUARDA ALTA E O NOSSO IMPÉRIO SÓ CRESCE!",
+            "VOCÊ É INCRÍVEL! CONTINUE CONSTRUINDO O NOSSO SONHO COM A RAYSSA DIA APÓS DIA!"
         ];
 
         function eDiaUtil(data) {
@@ -83,7 +91,7 @@
                 if (eDiaUtil(data)) contagem++;
                 if (contagem < 5) data.setDate(data.getDate() + 1);
             }
-            if (data <= hoje) {
+            if (data < new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) {
                 data = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 1);
                 contagem = 0;
                 while (contagem < 5) {
@@ -98,24 +106,36 @@
             const hoje = new Date();
             hoje.setHours(0,0,0,0);
             
-            // Calculo Pagamento
             const alvoPagto = getQuintoDiaUtil();
-            const diasP = Math.ceil((alvoPagto - hoje) / (1000 * 60 * 60 * 24));
-            document.getElementById('dias-pagto').innerText = diasP + " DIAS";
-
-            // Calculo Vale
+            const diasP = Math.ceil((alvoPagto - hoje) / 86400000);
+            
             let alvoVale = new Date(hoje.getFullYear(), hoje.getMonth(), 20);
-            if (alvoVale <= hoje) alvoVale = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 20);
-            const diasV = Math.ceil((alvoVale - hoje) / (1000 * 60 * 60 * 24));
-            document.getElementById('dias-vale').innerText = diasV + " DIAS";
+            if (alvoVale < hoje) alvoVale = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 20);
+            const diasV = Math.ceil((alvoVale - hoje) / 86400000);
 
-            // Frase Aleatória
-            document.getElementById('frase-motivacao').innerText = frasesMotivacao[Math.floor(Math.random() * frasesMotivacao.length)];
+            document.getElementById('dias-pagto').innerText = (diasP <= 0) ? "VITÓRIA" : diasP + " DIAS";
+            document.getElementById('dias-vale').innerText = (diasV <= 0) ? "VITÓRIA" : diasV + " DIAS";
+
+            // Se for dia de vitória em qualquer um dos dois
+            if (diasP <= 0 || diasV <= 0) {
+                document.getElementById('frase-motivacao').innerText = frasesConquista[Math.floor(Math.random() * frasesConquista.length)];
+                document.getElementById('frase-motivacao').style.color = "#FFD600";
+                if (diasP <= 0) document.getElementById('c-pagto').classList.add('dia-vitoria');
+                if (diasV <= 0) document.getElementById('c-vale').classList.add('dia-vitoria');
+            } else {
+                document.getElementById('frase-motivacao').innerText = frasesNormal[Math.floor(Math.random() * frasesNormal.length)];
+                document.getElementById('frase-motivacao').style.color = "#00E676";
+            }
         }
 
         function alertaGasto() {
-            const msg = frasesAlerta[Math.floor(Math.random() * frasesAlerta.length)];
-            alert("MODO BLINDADO:\n\n" + msg);
+            const frasesAlerta = [
+                "PENSE BEM! ISSO TE APROXIMA DOS 20K?",
+                "VALE A PENA TROCAR NOSSA CASA COM A RAYSSA POR ESSE GASTO?",
+                "SEM DINHEIRO = HUMILHAÇÃO. PROTEJA O NOSSO CAIXA!",
+                "VOCÊ PROMETEU FOCO. CUMPRA SUA PALAVRA PELO NOSSO LEGADO!"
+            ];
+            alert("AVISO DE ELITE:\n\n" + frasesAlerta[Math.floor(Math.random() * frasesAlerta.length)].toUpperCase());
         }
 
         atualizar();
